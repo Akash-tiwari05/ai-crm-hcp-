@@ -1,16 +1,158 @@
-# React + Vite
+# AI-First CRM – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React frontend for the AI-First CRM HCP Module.
 
-Currently, two official plugins are available:
+The frontend provides a clean user interface that allows pharmaceutical representatives to log Healthcare Professional (HCP) interactions using either a structured form or a conversational AI chat interface.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Technology Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React (Vite)
+- Redux Toolkit
+- Axios
+- CSS
+- Google Inter Font
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Folder Structure
+
+```
+src/
+
+api/
+client.js
+
+components/
+ThemeToggle.jsx
+
+features/
+chat/
+ChatPanel.jsx
+
+form/
+StructuredForm.jsx
+
+redux/
+store.js
+interactionSlice.js
+
+styles/
+theme.css
+
+App.jsx
+main.jsx
+```
+
+---
+
+## Features
+
+- Structured Interaction Form
+- AI Chat Interface
+- Dark / Light Theme
+- Redux State Management
+- Responsive Layout
+- API Integration
+- AI Generated Interaction Preview
+
+---
+
+## State Management
+
+Redux Toolkit manages:
+
+- Current Interaction
+- Extracted AI Response
+- Loading State
+- Error Handling
+
+---
+
+## API Integration
+
+Axios is used for communication with the FastAPI backend.
+
+Example endpoints:
+
+```
+GET /api/hcps
+
+POST /api/interactions
+
+POST /api/interactions/chat
+
+PUT /api/interactions/{id}
+
+GET /api/follow-ups
+```
+
+---
+
+## Installation
+
+```
+npm install
+```
+
+Run development server
+
+```
+npm run dev
+```
+
+Application runs at
+
+```
+http://localhost:5173
+```
+
+---
+
+## Build
+
+```
+npm run build
+```
+
+---
+
+## Preview Production Build
+
+```
+npm run preview
+```
+
+---
+
+## UI Components
+
+- Theme Toggle
+- Chat Panel
+- Structured Form
+- AI Response Preview
+
+---
+
+## Frontend Workflow
+
+```
+User
+
+↓
+
+React Components
+
+↓
+
+Redux Store
+
+↓
+
+Axios
+
+↓
+
+FastAPI Backend
+```
